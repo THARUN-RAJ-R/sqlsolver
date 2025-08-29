@@ -1,0 +1,5 @@
+{
+  "submissionResponse" : "{\"success\":true,\"message\":\"Webhook processed successfully\"}",
+  "finalQuery" : "SELECT\n    p.AMOUNT AS SALARY,\n    CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) AS NAME,\n    TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) AS AGE,\n    d.DEPARTMENT_NAME\nFROM PAYMENTS p\nJOIN EMPLOYEE e ON p.EMP_ID = e.EMP_ID\nJOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID\nWHERE DAY(p.PAYMENT_TIME) <> 1\nORDER BY p.AMOUNT DESC\nLIMIT 1;\n",
+  "timestamp" : "2025-08-29T11:50:30.463567300"
+}
